@@ -1,0 +1,24 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile_ml_service
+    environment:
+      MODEL_PATH: ${MODEL_PATH}
+    ports:
+      - "127.0.0.1:${API_PORT}:8000"
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1:${PROM_PORT}:9090"
+  grafana:
+    image: grafana/grafana:11.3.0
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_USER}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASS}
+    volumes:
+      - ./grafana/datasource.yml:/etc/grafana/provisioning/datasources/housing.yml:ro
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT}:3000"

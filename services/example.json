@@ -1,0 +1,18 @@
+{
+  "user_id": "student-1",
+  "floor": 4,
+  "rooms": 2,
+  "total_area": 54,
+  "kitchen_area": 9,
+  "living_area": 31,
+  "build_year": 2005,
+  "latitude": 55.75,
+  "longitude": 37.62,
+  "ceiling_height": 2.7,
+  "flats_count": 100,
+  "floors_total": 12,
+  "building_type_int": 2,
+  "studio": false,
+  "is_apartment": false,
+  "has_elevator": true
+}

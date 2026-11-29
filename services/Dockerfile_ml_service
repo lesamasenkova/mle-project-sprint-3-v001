@@ -1,0 +1,9 @@
+FROM python:3.10-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY ml_service ml_service
+COPY models models
+COPY create_demo.py .
+RUN python create_demo.py
+CMD ["uvicorn","ml_service.app:app","--host","0.0.0.0","--port","8000"]
