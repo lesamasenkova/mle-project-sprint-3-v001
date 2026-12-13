@@ -61,7 +61,7 @@ class PredictionHandler:
 
 @asynccontextmanager
 async def lifespan(app):
-    app.state.handler = PredictionHandler(os.getenv("MODEL_PATH", "models/demo.joblib"))
+    app.state.handler = PredictionHandler(os.getenv("MODEL_PATH", "models/final.joblib"))
     yield
 
 app = FastAPI(title="Оценка стоимости квартиры", lifespan=lifespan)
